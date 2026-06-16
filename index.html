@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>El Picotazo - Artisanal Rotisserie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dadada",
+                    "on-background": "#1a1c1c",
+                    "outline-variant": "#d4c5ab",
+                    "on-secondary-fixed": "#410003",
+                    "secondary": "#b6171e",
+                    "on-tertiary-container": "#565555",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#6d5100",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "primary": "#785900",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#1a1c1c",
+                    "tertiary-fixed": "#e5e2e1",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#fabd00",
+                    "secondary-container": "#da3433",
+                    "primary-container": "#ffc107",
+                    "primary-fixed-dim": "#fabd00",
+                    "tertiary": "#5f5e5e",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-high": "#e8e8e8",
+                    "inverse-on-surface": "#f0f1f1",
+                    "on-primary-fixed": "#261a00",
+                    "on-secondary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "background": "#f9f9f9",
+                    "surface": "#f9f9f9",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e2e2e2",
+                    "inverse-surface": "#2f3131",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "primary-fixed": "#ffdf9e",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-surface-variant": "#4f4632",
+                    "surface-container-low": "#f3f3f4",
+                    "surface-tint": "#785900",
+                    "secondary-fixed": "#ffdad6",
+                    "on-secondary-fixed-variant": "#930010",
+                    "outline": "#827660",
+                    "surface-container": "#eeeeee",
+                    "on-primary-fixed-variant": "#5b4300",
+                    "tertiary-container": "#cccac9",
+                    "secondary-fixed-dim": "#ffb3ac"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "container-max": "1200px",
+                    "md": "24px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Montserrat"],
+                    "headline-lg-mobile": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Montserrat"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "label-sm": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .bento-item {
+            transition: transform 0.3s ease;
+        }
+        .bento-item:active {
+            transform: scale(0.98);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.hidden {
+            display: none;
+        }
+        .modal-content {
+            background: #f9f9f9;
+            border-radius: 1rem;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        #cart-count {
+            transition: transform 0.2s;
+        }
+        #toast-container {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+            width: 90%;
+            max-width: 400px;
+        }
+        .toast {
+            background: #1a1c1c;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        @keyframes pulse-badge {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        #cart-count.bump {
+            animation: pulse-badge 0.3s ease;
+        }
+        .animate-on-scroll {
+            opacity: 0;
+        }
+        .animate-on-scroll.visible {
+            animation: fadeIn 0.8s ease forwards;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20 shadow-md h-xl flex justify-between items-center px-gutter">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-headline-md text-headline-md font-extrabold text-primary">El Picotazo</span>
+</div>
+<div class="flex items-center gap-sm">
+<button id="cart-btn-header" class="relative p-2 hover:bg-surface-container-higher rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span id="cart-count-header" class="absolute -top-0.5 -right-0.5 bg-secondary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+</button>
+<button data-open-modal="register-modal" class="bg-primary-container text-on-primary-container font-label-lg px-md py-xs rounded-full shadow-md active:scale-95 transition-transform">
+            Ordenar Ahora
+        </button>
+</div>
+</header>
+<!-- Hero Section -->
+<section id="hero" class="relative pt-xl min-h-[795px] flex flex-col justify-end">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A professional high-key photograph of a golden-brown artisanal rotisserie chicken resting on a rustic wooden platter. The chicken has perfectly crisp, shimmering skin and is garnished with fresh sprigs of rosemary and thyme. The lighting is warm and cinematic, highlighting the succulent texture. The background is a clean, modern commercial kitchen with soft-focus stainless steel elements and warm amber tones, reflecting a premium and high-energy dining brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOHsXmZdfHQWgI1vABdvbODA-Y07Bh74-4hKOC4vjgRFXi8m59AXHp9XPbFHxTVN207zRjyvvcRvigXQ-42W9MPLqjzMWA_1KHPe9qXR_nafTqoqTUmvnSUpFxpXcYZ65PaCsTdO-OSURgG-IXxNQud3jF4aN-PBRNcxEMhjNwkQh1l_AEdVkkBkb_8hZlQzdc0KGQwmbjBxvES95jgJV1PG0xRszT4htl9TxMkSuH0Ut13axJF9zetS4SylIFEG_7nN11L9YeNdY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+</div>
+<div class="relative z-10 px-gutter pb-xl text-white">
+<h1 class="font-headline-xl text-headline-xl mb-xs animate-on-scroll" style="opacity: 1;">El Sabor que te Atrapa</h1>
+<p class="font-body-lg text-body-lg mb-md opacity-90">Pollo asado artesanal con el toque secreto de la casa</p>
+<div class="flex gap-sm">
+<button data-open-modal="register-modal" class="bg-primary-container text-on-primary-container px-md py-sm rounded-lg font-label-lg flex-1 shadow-lg active:scale-95 transition-transform">
+                    Pedir Ahora
+                </button>
+<button data-scroll-to="menu" class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-md py-sm rounded-lg font-label-lg flex-1 active:scale-95 transition-transform">
+                    Ver Menú
+                </button>
+</div>
+</div>
+</section>
+<!-- Sobre Nosotros -->
+<section class="py-xl px-gutter bg-surface">
+<div class="animate-on-scroll">
+<span class="text-primary font-label-lg uppercase tracking-widest mb-xs block">Nuestra Esencia</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-md">Calidad que se siente en cada bocado</h2>
+<p class="font-body-md text-on-surface-variant mb-md leading-relaxed">
+                En <strong>El Picotazo</strong>, no solo hacemos pollo; honramos la tradición de la rotisserie artesanal. Seleccionamos cuidadosamente cada ingrediente de productores locales y los preparamos con una mezcla secreta de especias que reposa durante 24 horas antes de ir al fuego lento de nuestra brasa.
+            </p>
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-white p-sm rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary block mb-xs">workspace_premium</span>
+<h3 class="font-label-lg mb-xs">Premium</h3>
+<p class="text-label-sm text-on-surface-variant">Ingredientes de primera calidad.</p>
+</div>
+<div class="bg-white p-sm rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary block mb-xs">skillet</span>
+<h3 class="font-label-lg mb-xs">Artesanal</h3>
+<p class="text-label-sm text-on-surface-variant">Preparación lenta y con amor.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Menú/Catálogo - Bento Grid Style -->
+<section id="menu" class="py-xl px-gutter bg-surface-container-low">
+<div class="mb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-center">Nuestro Menú</h2>
+<div class="w-16 h-1 bg-primary mx-auto mt-xs"></div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<!-- Pollo Completo (Large) -->
+<div class="col-span-2 glass-card rounded-xl overflow-hidden shadow-md animate-on-scroll">
+<img class="w-full h-48 object-cover" data-alt="A top-down view of a full roasted chicken, sliced and served on a large platter with golden roasted potatoes and vibrant chimichurri sauce. The image is captured in a bright, modern setting with soft daylight, emphasizing the rich amber color of the chicken skin. The visual style is premium and artisanal, featuring clean linens and a minimalist table setting in white and gold tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApwolyUB6xA6PIlOOslD9DNFiDKJQ8Ge2_z7CPEf9QqVToBGxkgPQsREUHKMu3AfKYhxSTqk2S5TlUEAWZAAUrHOe5TwcT12bnLemG2AxBbPSARXzVFhQe6T1QVfVy_ZJxu1U6jIm-Rjizqx7AI_IefSwegw94sBtWgjPQx4w3PPlBtmbmWwvhRlrvMj3HchrwOT4HyRULnVGGijT_qGYlszP9E37W1FdDOQFkxlfQ8FReodx0myUoDGhVVoz25lFR7-ICKMKYkGg"/>
+<div class="p-md">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-primary">Pollo Completo</h3>
+<span class="font-headline-md text-primary-container bg-on-primary-fixed rounded-md px-2">$24.99</span>
+</div>
+<p class="text-label-sm text-on-surface-variant mb-md">Para compartir en familia. Incluye 2 acompañamientos grandes.</p>
+<button onclick='addToCart("Pollo Completo", 24.99)' class="w-full bg-secondary text-white py-sm rounded-lg font-label-lg">Agregar al Pedido</button>
+</div>
+</div>
+<!-- Medio Pollo -->
+<div class="glass-card rounded-xl overflow-hidden shadow-md animate-on-scroll">
+<img class="w-full h-32 object-cover" data-alt="A half-portion of juicy rotisserie chicken served with a side of crispy golden fries. The plate is shot from an angle that emphasizes the steam and texture of the meat. High-quality lighting highlights the vibrant red and yellow color palette of the brand. The background is a clean, modern restaurant interior with glassmorphic accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUy52zmNyrM6qyioz0tUgfQiAsN2s-Eht84KaoWO7W2UMx7yF9kED64EeUwE5olHrSgRv7xqQLaCqdQO5tiWJOniBqOyBBvnOY2otJ2sOSzoK9OY_A2j2melAquwTYzDLRV1wQ-WGhM1I3ghWMIoVxIZPFBfSBa7BudciDKKqEwvKw9MXRjnmPiJMXuIH8Y7hCIUAkkdVW-kJAk3m65EvzjphmSIgjh2jNF3SG4u0Gz-SLQ2k6Io8n-xs7ysP5WT864CG2drprTNc"/>
+<div class="p-sm">
+<h3 class="font-label-lg mb-xs">Medio Pollo</h3>
+<p class="text-primary font-bold mb-xs">$14.50</p>
+<button onclick='addToCart("Medio Pollo", 14.50)' class="w-full border border-secondary text-secondary py-xs rounded-lg text-label-sm">Añadir</button>
+</div>
+</div>
+<!-- Hamburguesa Especial -->
+<div class="glass-card rounded-xl overflow-hidden shadow-md animate-on-scroll">
+<img class="w-full h-32 object-cover" data-alt="A gourmet chicken burger with artisanal bun, melting cheddar cheese, crispy lettuce, and a signature sauce. The burger is presented on a minimalist black stone tray. Professional studio lighting captures the vibrancy of the fresh ingredients. The overall mood is sophisticated, modern, and highly appetizing, aligned with the premium brand identity of El Picotazo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz6-hh0KZJqa1WLspYB1qe-mgSL93E4nHD-vUNtqs_MLIvLGIFYjrClAcWSQmN7YqrRUHM0c4fq8wOBBqBYDYOK9ZNxgxN29IhfnVqIt3LQCBss5NwORjgx_nGQiJIdRkOX2rpcih9ZjKHbh7k8ZBMdfsqOVoTdKwH8kV2vxRxxFoHSns4hQhXqc7s2oRhOWny-jLI2GfY1hTgDGlK5ma7s0vMgdU70FZkOi5KKMATRSZRlAlsUvKfH32qiUcjeyYlDsGFNgtAmpg"/>
+<div class="p-sm">
+<h3 class="font-label-lg mb-xs">Hamburguesa</h3>
+<p class="text-primary font-bold mb-xs">$12.00</p>
+<button onclick='addToCart("Hamburguesa", 12.00)' class="w-full border border-secondary text-secondary py-xs rounded-lg text-label-sm">Añadir</button>
+</div>
+</div>
+<!-- Alitas BBQ -->
+<div class="glass-card rounded-xl overflow-hidden shadow-md animate-on-scroll">
+<img class="w-full h-32 object-cover" data-alt="A serving of glossy BBQ chicken wings garnished with sesame seeds and chopped chives. The wings are presented in a rustic metal basket on a clean, light surface. The lighting is bright and energetic, showcasing the rich, dark glaze of the sauce. The color palette emphasizes deep reds and golden yellows, maintaining a consistent brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxaMshOPyYeohJ2WM9WxrXXIUAZO-Tutv8UpQaniF3iobWplUpXI4ItapWDNKiJxhGGxTL2PViLTVaYerL1axUj_ht0CpBkBxGcfefd2H4UYvJxg2L_v_zJt2Zqc2yNyZZz53UTm_4dRwOFcmEsNBbW2V9jPEyAsbQifPbopL3aRy06bnpQgD3fSGEOKBiECzMCdSqaWi-9homtdfsSmX7iBDQECM1boOrnuP6Lq8h0Bl99Da6Fz_NrYZFaFvIxFSkci6Z3VDHAHU"/>
+<div class="p-sm">
+<h3 class="font-label-lg mb-xs">Alitas BBQ</h3>
+<p class="text-primary font-bold mb-xs">$10.99</p>
+<button onclick='addToCart("Alitas BBQ", 10.99)' class="w-full border border-secondary text-secondary py-xs rounded-lg text-label-sm">Añadir</button>
+</div>
+</div>
+<!-- Salchipapa -->
+<div class="glass-card rounded-xl overflow-hidden shadow-md animate-on-scroll">
+<img class="w-full h-32 object-cover" data-alt="A large bowl of artisanal salchipapas, featuring high-quality grilled sausages and crispy potato wedges, drizzled with various gourmet sauces and cheese. The dish is photographed in a high-energy, vibrant style with warm colors. The background is slightly blurred to keep focus on the textures and layers of the food, evoking a modern, fast-casual premium vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRtfaBRhUMu1TLZ-I11iCllK3EdNrLOMb0k4O1ucGVlC3OgUBmoL__EVu4B8-jhpgnN80i7SMXDiVJqbo877tGwM0xnyz8fETHc54ZvShlB_9MVC1lLL3E-IW9_DnTVgSfAWeb7r5d235tkpCwCRLJw-OL2Ycu1LmaQV3_5r6mki12QviM_7a3zKUHKMhOP18fQaDG65XzV65I1hua7KaO6H1RGHRdLfJoijDIwxEXRK9pY9IIxfSVdE6IB5MM6hkxd8McHWGTkFQ"/>
+<div class="p-sm">
+<h3 class="font-label-lg mb-xs">Salchipapa</h3>
+<p class="text-primary font-bold mb-xs">$9.50</p>
+<button onclick='addToCart("Salchipapa", 9.50)' class="w-full border border-secondary text-secondary py-xs rounded-lg text-label-sm">Añadir</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Promociones Banner -->
+<section id="promociones" class="px-gutter py-xl">
+<div class="relative rounded-2xl overflow-hidden bg-on-secondary-fixed text-white p-lg shadow-xl animate-on-scroll">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container rounded-bl-full opacity-20 -mr-16 -mt-16"></div>
+<div class="relative z-10">
+<span class="bg-secondary text-white text-[10px] uppercase font-bold px-2 py-1 rounded-full mb-xs inline-block">Limitado</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-xs text-primary-fixed">Combo Familiar</h2>
+<p class="font-body-md mb-md opacity-80">1 Pollo Entero + Papas XL + Ensalada + Gaseosa 1.5L</p>
+<div class="flex items-center gap-md mb-md">
+<span class="text-headline-md font-bold text-primary-fixed-dim">$29.99</span>
+<span class="line-through opacity-50 text-label-sm">$38.00</span>
+</div>
+<button onclick='addToCart("Combo Familiar", 29.99)' class="bg-primary-container text-on-primary-container px-md py-sm rounded-lg font-bold w-full active:scale-95 transition-transform">
+                    ¡Aprovechar Ahora!
+                </button>
+</div>
+</div>
+<!-- Promo 2: Medio Pollo + Papas -->
+<div class="relative rounded-2xl overflow-hidden bg-secondary text-white p-lg shadow-xl animate-on-scroll">
+    <div class="relative z-10">
+        <span class="bg-primary-container text-on-primary-container text-[10px] uppercase font-bold px-2 py-1 rounded-full mb-xs inline-block">Popular</span>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-xs">Combo Individual</h2>
+        <p class="font-body-md mb-md opacity-80">Medio Pollo + Papas Medianas + Gaseosa Personal</p>
+        <div class="flex items-center gap-md mb-md">
+            <span class="text-headline-md font-bold">$16.99</span>
+            <span class="line-through opacity-50 text-label-sm">$21.50</span>
+        </div>
+        <button onclick='addToCart("Combo Individual", 16.99)' class="bg-primary-container text-on-primary-container px-md py-sm rounded-lg font-bold w-full active:scale-95 transition-transform">
+            ¡Lo Quiero!
+        </button>
+    </div>
+</div>
+</section>
+<!-- Galería Grid -->
+<section class="py-xl px-gutter bg-white">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-lg text-center">Nuestra Casa</h2>
+<div class="grid grid-cols-2 gap-xs">
+<img class="rounded-lg aspect-square object-cover w-full animate-on-scroll" data-alt="A busy, modern restaurant kitchen with professional chefs preparing rotisserie chicken. The atmosphere is energetic and clean, featuring stainless steel surfaces and warm lighting. The image captures the artisanal dedication of the staff, emphasizing the fresh and high-quality preparation process of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBExsFzao3bD_vVBcxSdipnmGohoEpzXTz5oQnw_T0IJNazBA6BXOCDdRwevjHv5JrxOFsWont9j9uc-Fw_b1PeGmhZq9XakIIxF-CS2Lj3-9Y1uaTYqL9Q1z-OauCk88HzxZBPoy6N4QB-zCIyZAvCDWVEmt2uC5eVJlu603AVgfmADiqqBD_9fFUr2uQkzE3jw3Ab1fE8adqGnHW1-R2OIaJILhm3yQq2ymHQepIgwCOcyEDqNqaZg7rh_gh61k8y9dGitaGfh6Y"/>
+<img class="rounded-lg aspect-square object-cover w-full animate-on-scroll" data-alt="An artistic close-up of fresh spices and herbs used in the chicken rub, including peppercorns, smoked paprika, and rosemary. The shot is minimalist and elegant, with high contrast and a focus on natural textures. It reinforces the 'toque secreto' (secret touch) and artisanal quality of the brand's recipes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkNMX05l9CACMhCV8wG2LsI56gkxCYQ6TbSCOCKzguuKt_qgGYveekGnMBjCS_pw-QQSOshUEJp136GpEs5tWVSWrusHle0E3xy8x8-uduMqxhUcfRmhLWKCFXifdD337fDU3I_SUnSa_Uc0rsZUoRm1EfESUMlZJqe4vfdiChoq1onUxxxv0lz5Z-dhDsrSIv8ljfALHXkTP7yFdEksDtQTfO61xdNQcIzHxjgiQkncDee7FhCA_C3SiShmpLtk1J8yFT76Bco9c"/>
+<img class="rounded-lg aspect-square object-cover w-full animate-on-scroll" data-alt="The stylish interior of a modern rotisserie restaurant with industrial chic elements, glassmorphic partitions, and warm pendant lighting. Customers are enjoying their meals in a cozy yet premium atmosphere. The color palette is composed of neutrals with vibrant red and yellow accents, matching the brand identity of El Picotazo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrXtup4MwjRgU5SaMdv84uC9EGVdni2w-Dx3R9EErrGa9C19F33jBUsCuXNe9gkXV3cIwK81ZXStqbmPLNzULOo7bzWdFcLtDvPoMrzZEBiwxG6pHes4cwlT2UzFImngvZiChXeO4yqA6ZSHuNbLGcvaf1DxPpS6Hlp_xHt4CLQmypQRiKKr_RwLdHIdMI0f4tcgSbcyfovMddbCDnWF8uC6jofOLX0ktkmhboQJpwKt7n-GR-9om0apfmI77Oz9kvb2z82kJhGFw"/>
+<img class="rounded-lg aspect-square object-cover w-full animate-on-scroll" data-alt="A close-up of a chef expertly carving a roasted chicken, with steam rising and juices glistening. The focus is on the precision and quality of the preparation. The background is a clean, professional kitchen setting. The image communicates the sensory appeal and artisanal craftsmanship that defines the dining experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj2E6HgA1sSNx2okYNjsj_hX6ElqJnx5aCfhbOGZUdiVgnKxBBQf3sGwbvSTq45Np1eID3WirThp3HV3u_pLYW-ZP3vS93mZu_xBU15-92FXRmNGmZbnZ_LsikOyJ0NPSc0WDKleTv83z342_3YQrdbZIFaUv6o8OzfwTJeC3yeksGu60xfEmZWL9drLOddbQ0dagTbh7dfywBn93DmtOOCLgE68mDr_wVHMEUrrkXtHPQ2bzkkKnRMiE2Ylw0NnxRg7MVPN7jkos"/>
+</div>
+</section>
+<!-- Testimonios -->
+<section class="py-xl px-gutter bg-surface-container-high overflow-x-hidden">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-lg text-center">Lo que dicen</h2>
+<div class="flex gap-md overflow-x-auto pb-md snap-x no-scrollbar">
+<!-- Testimonio 1 -->
+<div class="min-w-[85%] snap-center glass-card p-md rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex gap-1 mb-sm">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic mb-md text-on-surface-variant">"El mejor pollo asado que he probado en años. La piel es súper crujiente y la carne está jugosa. ¡El envío llegó calientito!"</p>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">RC</div>
+<span class="font-label-lg">Ricardo Carrillo</span>
+</div>
+</div>
+<!-- Testimonio 2 -->
+<div class="min-w-[85%] snap-center glass-card p-md rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex gap-1 mb-sm">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<p class="font-body-md italic mb-md text-on-surface-variant">"Las salsas son increíbles. La salchipapa especial es gigante, perfecta para compartir. Muy recomendado."</p>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">MS</div>
+<span class="font-label-lg">María Sánchez</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Nosotros Section -->
+<section id="nosotros" class="py-xl px-gutter bg-surface-container-low">
+    <div class="animate-on-scroll">
+        <span class="text-primary font-label-lg uppercase tracking-widest mb-xs block">Quiénes Somos</span>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-md">Nuestra Historia y Visión</h2>
+        <div class="bg-white rounded-2xl p-md shadow-md border border-outline-variant/10 mb-md">
+            <h3 class="font-headline-md text-primary mb-sm">¿Quiénes somos?</h3>
+            <p class="font-body-md text-on-surface-variant mb-md leading-relaxed">
+                <strong>El Picotazo</strong> nació del sueño de dos amigos apasionados por la gastronomía: ofrecer pollo asado artesanal de la más alta calidad en un ambiente cálido y moderno. Desde nuestra apertura, nos hemos dedicado a perfeccionar el arte de la rotisserie, seleccionando personalmente cada ingrediente y desarrollando recetas únicas que conquistan paladares.
+            </p>
+            <p class="font-body-md text-on-surface-variant mb-md leading-relaxed">
+                Nuestro equipo está conformado por chefs expertos que ponen amor y dedicación en cada preparación. Creemos en el poder de la comida para unir a las personas y crear momentos inolvidables alrededor de la mesa.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 gap-md">
+            <div class="bg-white rounded-2xl p-md shadow-md border border-outline-variant/10">
+                <span class="material-symbols-outlined text-primary block mb-sm" style="font-variation-settings: 'FILL' 1;">visibility</span>
+                <h3 class="font-headline-md text-primary mb-sm">Nuestra Visión</h3>
+                <p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Ser el referente número uno en pollo asado artesanal de la región, reconocidos por nuestra calidad excepcional, innovación constante y compromiso con la satisfacción de nuestros clientes. Soñamos con llevar el sabor de <strong>El Picotazo</strong> a cada rincón del país.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-md shadow-md border border-outline-variant/10">
+                <span class="material-symbols-outlined text-primary block mb-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                <h3 class="font-headline-md text-primary mb-sm">Nuestra Misión</h3>
+                <p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Ofrecer una experiencia gastronómica inolvidable a través de pollo asado artesanal preparado con ingredientes frescos y locales, especias secretas de la casa y un servicio al cliente excepcional. Nos comprometemos a mantener la tradición de la rotisserie mientras innovamos constantemente para sorprender a nuestros comensales.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Contacto Section -->
+<section id="contacto" class="py-xl px-gutter bg-surface">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-md text-center">Visítanos</h2>
+<div class="bg-surface-container-low rounded-2xl p-md mb-md border border-outline-variant/20 shadow-sm animate-on-scroll">
+<h3 class="font-headline-md mb-md text-primary">Déjanos un mensaje</h3>
+<form class="space-y-sm">
+<div>
+<input class="w-full bg-white border-outline-variant/30 rounded-lg p-sm focus:ring-primary focus:border-primary" placeholder="Nombre" type="text"/>
+</div>
+<div>
+<input class="w-full bg-white border-outline-variant/30 rounded-lg p-sm focus:ring-primary focus:border-primary" placeholder="Email" type="email"/>
+</div>
+<div>
+<textarea class="w-full bg-white border-outline-variant/30 rounded-lg p-sm focus:ring-primary focus:border-primary" placeholder="Mensaje" rows="3"></textarea>
+</div>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-bold shadow-md">Enviar Mensaje</button>
+</form>
+</div>
+<div class="rounded-2xl overflow-hidden h-64 shadow-md animate-on-scroll mb-md">
+<!-- Simulated Map -->
+<div class="w-full h-full bg-surface-dim relative flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-5xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<p class="absolute bottom-4 bg-white/80 backdrop-blur px-md py-xs rounded-full text-label-sm font-bold">Av. Principal 123, Ciudad Gourmet</p>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-body-md">+1 (555) 123-4567</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="font-body-md">Lun - Dom: 11:00 AM - 10:00 PM</span>
+</div>
+</div>
+<div class="mt-lg bg-surface-container-low rounded-2xl p-md border border-outline-variant/10 animate-on-scroll">
+    <h3 class="font-headline-md text-primary mb-md">Nuestros Dueños</h3>
+    <div class="grid grid-cols-2 gap-md">
+        <div class="bg-white rounded-xl p-md text-center shadow-sm border border-outline-variant/10">
+            <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-sm">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+            </div>
+            <h4 class="font-label-lg mb-xs">Carlos Mendoza</h4>
+            <p class="text-label-sm text-on-surface-variant mb-xs">Chef Ejecutivo & Fundador</p>
+            <p class="text-label-sm text-primary">carlos@elpicotazo.com</p>
+            <p class="text-label-sm text-primary">+1 (555) 234-5678</p>
+        </div>
+        <div class="bg-white rounded-xl p-md text-center shadow-sm border border-outline-variant/10">
+            <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-sm">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+            </div>
+            <h4 class="font-label-lg mb-xs">Ana Ramírez</h4>
+            <p class="text-label-sm text-on-surface-variant mb-xs">Gerente General & Co-Fundadora</p>
+            <p class="text-label-sm text-primary">ana@elpicotazo.com</p>
+            <p class="text-label-sm text-primary">+1 (555) 345-6789</p>
+        </div>
+    </div>
+</div>
+</section>
+<div id="toast-container"></div>
+<!-- Modal - Formulario de Inscripción -->
+<div id="register-modal" class="modal-overlay hidden">
+    <div class="modal-content p-lg">
+        <div class="flex justify-between items-center mb-md">
+            <h2 class="font-headline-md text-primary">Inscripción</h2>
+            <button data-close-modal="register-modal" class="w-8 h-8 rounded-full bg-surface-container-higher flex items-center justify-center hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <p class="font-body-md text-on-surface-variant mb-md">Regístrate para recibir ofertas exclusivas y novedades de <strong>El Picotazo</strong>.</p>
+        <form id="register-form" class="space-y-sm">
+            <div>
+                <label class="text-label-sm font-bold text-on-surface-variant block mb-xs">Nombre Completo</label>
+                <input name="name" class="w-full bg-white border border-outline-variant/30 rounded-lg p-sm focus:ring-primary focus:border-primary" placeholder="Tu nombre" type="text" required>
+            </div>
+            <div>
+                <label class="text-label-sm font-bold text-on-surface-variant block mb-xs">Correo Electrónico</label>
+                <input name="email" class="w-full bg-white border border-outline-variant/30 rounded-lg p-sm focus:ring-primary focus:border-primary" placeholder="tu@correo.com" type="email" required>
+            </div>
+            <div>
+                <label class="text-label-sm font-bold text-on-surface-variant block mb-xs">Teléfono</label>
+                <input name="phone" class="w-full bg-white border border-outline-variant/30 rounded-lg p-sm focus:ring-primary focus:border-primary" placeholder="+1 (555) 000-0000" type="tel" required>
+            </div>
+            <div>
+                <label class="text-label-sm font-bold text-on-surface-variant block mb-xs">Dirección</label>
+                <input name="address" class="w-full bg-white border border-outline-variant/30 rounded-lg p-sm focus:ring-primary focus:border-primary" placeholder="Tu dirección" type="text">
+            </div>
+            <button type="submit" class="w-full bg-primary text-white py-sm rounded-lg font-bold shadow-md hover:opacity-90 transition-opacity">
+                Inscribirme
+            </button>
+        </form>
+    </div>
+</div>
+<!-- Modal - Carrito de Compras -->
+<div id="cart-modal" class="modal-overlay hidden">
+    <div class="modal-content p-lg">
+        <div class="flex justify-between items-center mb-md">
+            <h2 class="font-headline-md text-primary">Tu Carrito</h2>
+            <button id="close-cart" class="w-8 h-8 rounded-full bg-surface-container-higher flex items-center justify-center hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div id="cart-items" class="mb-md">
+            <p class="text-on-surface-variant text-center py-lg">Tu carrito está vacío</p>
+        </div>
+        <div class="border-t border-outline-variant/10 pt-md flex justify-between items-center">
+            <span class="font-headline-md">Total:</span>
+            <span id="cart-total" class="font-headline-md text-primary">$0.00</span>
+        </div>
+        <button onclick="checkout()" class="w-full bg-secondary text-white py-sm rounded-lg font-bold mt-md shadow-md hover:opacity-90 transition-opacity">
+            Realizar Pedido
+        </button>
+    </div>
+</div>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-surface-container-lowest text-surface-variant px-gutter py-xl">
+<div class="flex flex-col gap-lg">
+<div>
+<div class="flex items-center gap-xs mb-md">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-headline-md text-headline-md font-extrabold text-primary-fixed">El Picotazo</span>
+</div>
+<p class="text-label-sm opacity-60">El sabor artesanal que te atrapa en cada bocado. Pollo asado de verdad.</p>
+</div>
+<div class="flex flex-wrap gap-md">
+<a class="text-primary-fixed font-medium hover:text-secondary-fixed-dim transition-colors" href="#" onclick="scrollToSection('hero'); return false;">Inicio</a>
+<a class="text-surface-variant font-medium hover:text-secondary-fixed-dim transition-colors" href="#" onclick="scrollToSection('menu'); return false;">Menú</a>
+<a class="text-surface-variant font-medium hover:text-secondary-fixed-dim transition-colors" href="#" onclick="scrollToSection('promociones'); return false;">Promociones</a>
+<a class="text-surface-variant font-medium hover:text-secondary-fixed-dim transition-colors" href="#" onclick="scrollToSection('nosotros'); return false;">Nosotros</a>
+<a class="text-surface-variant font-medium hover:text-secondary-fixed-dim transition-colors" href="#" onclick="scrollToSection('contacto'); return false;">Contacto</a>
+</div>
+<div class="flex gap-md">
+<a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-primary-fixed hover:text-on-primary-fixed transition-all" href="#">
+<span class="material-symbols-outlined text-sm">face_nod</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-primary-fixed hover:text-on-primary-fixed transition-all" href="#">
+<span class="material-symbols-outlined text-sm">camera</span>
+</a>
+</div>
+<div class="border-t border-surface-variant/10 pt-md">
+<p class="text-label-sm opacity-40">© 2024 El Picotazo - Artisanal Rotisserie. Todos los derechos reservados.</p>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only Anchor) -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface/95 backdrop-blur-md border-t border-outline-variant/10 flex justify-around items-center py-2 z-50 md:hidden">
+<button onclick="scrollToSection('hero')" class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">Inicio</span>
+</button>
+<button onclick="scrollToSection('menu')" class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="text-[10px] font-medium">Menú</span>
+</button>
+<button onclick="scrollToSection('promociones')" class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">local_offer</span>
+<span class="text-[10px] font-medium">Promos</span>
+</button>
+<button id="cart-btn" class="flex flex-col items-center gap-1 text-on-surface-variant relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[10px] font-medium">Carrito</span>
+<span id="cart-count" class="absolute -top-1 -right-1 bg-secondary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+</button>
+</nav>
+    <script src="script.js"></script>
+</body></html>
